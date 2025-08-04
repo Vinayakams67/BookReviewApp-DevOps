@@ -1,0 +1,11 @@
+- hosts: jenkins
+  become: yes
+  tasks:
+    - name: Install Java
+      apt:
+        name: openjdk-11-jdk
+        state: present
+    - name: Install Jenkins
+      apt:
+        deb: https://pkg.jenkins.io/debian-stable/binary/jenkins.deb
+        state: present

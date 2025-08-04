@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookreviewapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bookreviewapp
+  template:
+    metadata:
+      labels:
+        app: bookreviewapp
+    spec:
+      containers:
+      - name: bookreviewapp
+        image: your_dockerhub/bookreviewapp
+        ports:
+        - containerPort: 5000
